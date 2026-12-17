@@ -1,0 +1,436 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		322A5E0E76AC99B0785E4122 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB838EA376FAE29190AB1058 /* ContentView.swift */; };
+		A8AECBA9ECE360A616B7A205 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2DE5E69E097E206FA48EBD93 /* Assets.xcassets */; };
+		AACC01A928ED4AFD57E17FF1 /* Item.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB949932C6EA1FED2D4197F /* Item.swift */; };
+		C7BB70A892ACC94285CE4B9F /* LuminaPrototypeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9E32C8A5B1914B7A7FD41A3 /* LuminaPrototypeApp.swift */; };
+		ECF34D10DD170634FD0D0A59 /* LocalItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD45A4CBBCCDA32E78E3F4B5 /* LocalItemTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C780DD5C597F81D95C2ED31D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0267E9F7DF17F7B4D89786A6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 34810431B196A07E625CCA31;
+			remoteInfo = LuminaPrototype;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2DE5E69E097E206FA48EBD93 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CB838EA376FAE29190AB1058 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		CBB949932C6EA1FED2D4197F /* Item.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Item.swift; sourceTree = "<group>"; };
+		D070AECFC7129038CF1AEC0F /* LuminaPrototypeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LuminaPrototypeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D71407205E9FE95D7D7D9EF8 /* LuminaPrototype.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LuminaPrototype.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D9E32C8A5B1914B7A7FD41A3 /* LuminaPrototypeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuminaPrototypeApp.swift; sourceTree = "<group>"; };
+		DD45A4CBBCCDA32E78E3F4B5 /* LocalItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalItemTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		461ACDAEF7B24186398CD8C2 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				DD45A4CBBCCDA32E78E3F4B5 /* LocalItemTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		8FDB7C42722080030579FEDA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2DE5E69E097E206FA48EBD93 /* Assets.xcassets */,
+				CB838EA376FAE29190AB1058 /* ContentView.swift */,
+				D9E32C8A5B1914B7A7FD41A3 /* LuminaPrototypeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		97004EC5F34F4C1B3EE44140 = {
+			isa = PBXGroup;
+			children = (
+				8FDB7C42722080030579FEDA /* App */,
+				B5797D826FE20306CEDAF27F /* Core */,
+				461ACDAEF7B24186398CD8C2 /* Tests */,
+				AB4395D43C174599302B3DB0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB4395D43C174599302B3DB0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D71407205E9FE95D7D7D9EF8 /* LuminaPrototype.app */,
+				D070AECFC7129038CF1AEC0F /* LuminaPrototypeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B5797D826FE20306CEDAF27F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				CBB949932C6EA1FED2D4197F /* Item.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34810431B196A07E625CCA31 /* LuminaPrototype */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 46C1CCC1F69FDBBB7EEAC3AB /* Build configuration list for PBXNativeTarget "LuminaPrototype" */;
+			buildPhases = (
+				4F32D8831EB7F373472B21C1 /* Sources */,
+				0B699D7B80A22E813B3DA725 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LuminaPrototype;
+			packageProductDependencies = (
+			);
+			productName = LuminaPrototype;
+			productReference = D71407205E9FE95D7D7D9EF8 /* LuminaPrototype.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DE572BF7E427B34B212F81B4 /* LuminaPrototypeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E56CC59301842BFFF1C0A2FB /* Build configuration list for PBXNativeTarget "LuminaPrototypeTests" */;
+			buildPhases = (
+				6BE9C930715046764414B829 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1C9432C46E407C03780BC753 /* PBXTargetDependency */,
+			);
+			name = LuminaPrototypeTests;
+			packageProductDependencies = (
+			);
+			productName = LuminaPrototypeTests;
+			productReference = D070AECFC7129038CF1AEC0F /* LuminaPrototypeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0267E9F7DF17F7B4D89786A6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					34810431B196A07E625CCA31 = {
+						ProvisioningStyle = Automatic;
+					};
+					DE572BF7E427B34B212F81B4 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E98ECBA1EF366D47D2C0615C /* Build configuration list for PBXProject "LuminaPrototype" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 97004EC5F34F4C1B3EE44140;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AB4395D43C174599302B3DB0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34810431B196A07E625CCA31 /* LuminaPrototype */,
+				DE572BF7E427B34B212F81B4 /* LuminaPrototypeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0B699D7B80A22E813B3DA725 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A8AECBA9ECE360A616B7A205 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4F32D8831EB7F373472B21C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				322A5E0E76AC99B0785E4122 /* ContentView.swift in Sources */,
+				AACC01A928ED4AFD57E17FF1 /* Item.swift in Sources */,
+				C7BB70A892ACC94285CE4B9F /* LuminaPrototypeApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6BE9C930715046764414B829 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ECF34D10DD170634FD0D0A59 /* LocalItemTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1C9432C46E407C03780BC753 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 34810431B196A07E625CCA31 /* LuminaPrototype */;
+			targetProxy = C780DD5C597F81D95C2ED31D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		216B3AF5FD8F7A55316C3FFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = "Lumina v0.9";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.example.lumina-prototype";
+				PRODUCT_MODULE_NAME = LuminaPrototype;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A2FF6DC3E688C3F12C3C98A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 0.9;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DA45CD2C0F0357E78DE13276 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = "Lumina v0.9";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.example.lumina-prototype";
+				PRODUCT_MODULE_NAME = LuminaPrototype;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DA6D36E17BF612B8356E75C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.example.lumina-prototype.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LuminaPrototype.app/LuminaPrototype";
+			};
+			name = Debug;
+		};
+		FAE5A176DA2ADD34754FE822 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 0.9;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FBABB2863160513C0AF27DE8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.example.lumina-prototype.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LuminaPrototype.app/LuminaPrototype";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		46C1CCC1F69FDBBB7EEAC3AB /* Build configuration list for PBXNativeTarget "LuminaPrototype" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA45CD2C0F0357E78DE13276 /* Debug */,
+				216B3AF5FD8F7A55316C3FFC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E56CC59301842BFFF1C0A2FB /* Build configuration list for PBXNativeTarget "LuminaPrototypeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA6D36E17BF612B8356E75C3 /* Debug */,
+				FBABB2863160513C0AF27DE8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E98ECBA1EF366D47D2C0615C /* Build configuration list for PBXProject "LuminaPrototype" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2FF6DC3E688C3F12C3C98A1 /* Debug */,
+				FAE5A176DA2ADD34754FE822 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0267E9F7DF17F7B4D89786A6 /* Project object */;
+}
