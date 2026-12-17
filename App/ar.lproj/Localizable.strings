@@ -82,6 +82,16 @@
 
 /* Meal */
 "meal.logged_alert_title" = "تم تسجيل الوجبة!";
+"meal.save_failed" = "تعذّر حفظ الوجبة. حاول مرة أخرى.";
+"meal.feedback_save_failed" = "حُفظت الوجبة، لكن تعذّر حفظ ملاحظة المدرب.";
+"meal.log_action" = "تسجيل هذه الوجبة";
+"meal.photo_selected" = "تم اختيار صورة (اضغط لتغييرها)";
+"meal.photo_loading" = "جارٍ تحميل الصورة…";
+"meal.photo_failed" = "تعذّر تحميل الصورة.";
+"meal.photo_retry" = "إعادة المحاولة";
+"meal.photo_skip" = "المتابعة بدون صورة";
+"meal.add_photo" = "إضافة صورة للوجبة (اختياري)";
+"meal.recent_calories" = "%d سعرة";
 
 "meal.log_title" = "تسجيل وجبة";
 "meal.what_did_you_eat" = "ماذا أكلت؟";

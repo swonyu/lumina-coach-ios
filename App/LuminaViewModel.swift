@@ -923,21 +923,18 @@ final class LuminaViewModel {
         updateCoachFocusLiveActivity()
     }
 
-    // Round 40: Make LOG_MEAL ACTION_SUGGESTION actually create a real meal (stronger agentic behavior)
-    @MainActor
-    func logQuickMeal(name: String, calories: Double?, protein: Double?) {
-        let log = MealLog(mealName: name, calories: calories, protein: protein)
-        modelContext.insert(log)
-        try? modelContext.save()
-
-        // Feed the coach and trigger analysis if it looks like a photo meal
-        saveCoachMemoryEntry(type: .pattern, content: "Quick meal logged via coach: \(name) (\(Int(calories ?? 0)) cal)")
-        updateCoachFocusLiveActivity()
-
-        // If this came from an action suggestion with photo context, we can analyze later
-        Task {
-            await analyzeMealPhoto(mealLog: log)
+    func logQuickMeal(name: String, calories: Double?, protein: Double?) throws {
+        let meal = MealLog(mealName: name, calories: calories, protein: protein)
+        let details = [calories.map { "\($0.formatted()) cal" }, protein.map { "\($0.formatted())g protein" }]
+            .compactMap { $0 }.joined(separator: ", ")
+        let summary = "User logged meal '\(name)' via coach action" + (details.isEmpty ? "" : " (\(details))")
+        let memory = CoachMemoryEntry(type: .pattern, content: summary)
+        try MealStore.save(in: modelContext.container) { writer in
+            writer.insert(meal)
+            writer.insert(memory)
         }
+        recordSavedMemory(memory)
+        updateCoachFocusLiveActivity()
     }
 
     @MainActor
@@ -1000,19 +997,21 @@ final class LuminaViewModel {
 
         do {
             try modelContext.save()
-            persistedCoachMemory.insert(entry, at: 0)
-
-            if persistedCoachMemory.count > 50 {
-                persistedCoachMemory = Array(persistedCoachMemory.prefix(50))
-            }
-
-            // Round 37: Reschedule smart notifications when memory updates significantly
-            Task {
-                await scheduleProactiveCoachNotifications()
-            }
+            recordSavedMemory(entry)
         } catch {
-            // Round 8 bug fix: Don't crash if memory save fails
             errorMessage = "Could not save coach memory."
+        }
+    }
+
+    private func recordSavedMemory(_ entry: CoachMemoryEntry) {
+        // Keep the cached note in the app context after an isolated meal save.
+        let note = modelContext.model(for: entry.persistentModelID) as? CoachMemoryEntry ?? entry
+        persistedCoachMemory.insert(note, at: 0)
+        if persistedCoachMemory.count > 50 {
+            persistedCoachMemory = Array(persistedCoachMemory.prefix(50))
+        }
+        if notificationsAuthorized {
+            Task { await scheduleProactiveCoachNotifications() }
         }
     }
 
@@ -1867,10 +1866,16 @@ final class LuminaViewModel {
         }
     }
 
+    func saveMealPhotoFeedback(_ content: String) throws {
+        let note = CoachMemoryEntry(type: .insight, content: content)
+        try MealStore.save(in: modelContext.container) { $0.insert(note) }
+        recordSavedMemory(note)
+    }
+
     private var lastMealAnalysis: Date?
 
     // MARK: - Meal Photo AI Analysis (Round 37)
-    func analyzeMealPhoto(mealLog: MealLog) async {
+    func analyzeMealPhoto(mealLog: MealLog) async throws {
         if let last = lastMealAnalysis, Date().timeIntervalSince(last) < 6 { return }
         lastMealAnalysis = Date()
 
@@ -1896,15 +1901,15 @@ final class LuminaViewModel {
                 context: context,
                 longTermMemory: memory
             ) {
-                await MainActor.run {
+                try await MainActor.run {
                     self.currentCoachInsight = feedback
-                    self.saveCoachMemoryEntry(type: .insight, content: "Meal photo analysis for \(mealLog.mealName): \(feedback.prefix(150))...")
+                    try self.saveMealPhotoFeedback("Meal photo analysis for \(mealLog.mealName): \(feedback.prefix(150))...")
                 }
             }
         } else {
-            await MainActor.run {
+            try await MainActor.run {
                 self.currentCoachInsight = "Nice job logging \(mealLog.mealName). Consider pairing it with veggies next time for better micronutrients."
-                self.saveCoachMemoryEntry(type: .insight, content: "Local meal feedback for \(mealLog.mealName)")
+                try self.saveMealPhotoFeedback("Local meal feedback for \(mealLog.mealName)")
             }
         }
     }

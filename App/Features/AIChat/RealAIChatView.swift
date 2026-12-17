@@ -25,7 +25,16 @@ struct RealAIChatView: View {
         let id: UUID
         let base: ChatMessage
         var suggestedActions: [CoachAction] = []
-        var actionFeedback: String? = nil   // e.g. "Logged ✓"
+        var actionFeedback: String?
+
+        mutating func perform(_ action: CoachAction, using execute: (CoachAction) throws -> Void) rethrows {
+            guard let index = suggestedActions.firstIndex(where: { $0.id == action.id }) else { return }
+            try execute(action)
+            suggestedActions.remove(at: index)
+            if action.type == .logMeal {
+                actionFeedback = L("meal.logged_alert_title")
+            }
+        }
     }
 
     @State private var displayedMessages: [DisplayedMessage] = []
@@ -39,6 +48,7 @@ struct RealAIChatView: View {
     @State private var inputText = ""
     @State private var isLoading = false
     @State private var showingInsights = false
+    @State private var showingMealSaveError = false
 
     private var grokService: GrokService? {
         if let key = CoachConfiguration.apiKey {
@@ -171,6 +181,9 @@ struct RealAIChatView: View {
         .glassBackground()
         .navigationTitle(L("coach.title"))
         .withAppLanguage()
+        .alert(L("meal.save_failed"), isPresented: $showingMealSaveError) {
+            Button(L("general.ok")) { }
+        }
 
         .onAppear {
             if displayedMessages.isEmpty {
@@ -226,7 +239,7 @@ struct RealAIChatView: View {
     }
 
     // Existing action execution logic (used by per-message buttons in Round 5)
-    private func executeCoachAction(_ action: CoachAction) {
+    private func executeCoachAction(_ action: CoachAction) throws {
         switch action.type {
         case .logCheckIn:
             let energy = Int(action.parameters["energy"] ?? "6") ?? 6
@@ -262,11 +275,7 @@ struct RealAIChatView: View {
             let mealName = action.parameters["mealName"] ?? action.parameters["name"] ?? "Coach-suggested meal"
             let calories = Double(action.parameters["calories"] ?? "0")
             let protein = Double(action.parameters["protein"] ?? "0")
-            viewModel.logQuickMeal(name: mealName, calories: calories, protein: protein)
-            viewModel.saveCoachMemoryEntry(type: .pattern, content: "User logged meal '\(mealName)' via coach action (\(Int(calories ?? 0)) cal, \(Int(protein ?? 0))g protein)")
-
-            // Stronger follow-up for meal actions (uses the new rich context)
-            Task { await viewModel.generatePostActionFollowUp(after: .logQuickWorkout, actionTitle: "Logged meal via coach") }
+            try viewModel.logQuickMeal(name: mealName, calories: calories, protein: protein)
 
         case .addHabit:
             let habitName = action.parameters["name"] ?? action.parameters["habitName"] ?? "New habit from coach"
@@ -348,7 +357,7 @@ struct RealAIChatView: View {
         case .logCheckIn: return "Log this check-in"
         case .logWorkout: return "Log suggested workout"
         case .savePlan: return "Save this plan"
-        case .logMeal: return "Log this meal"
+        case .logMeal: return L("meal.log_action")
         case .adjustGoal: return "Apply goal adjustment"
         case .reviewPlan: return "Review & update plan"
         case .addHabit: return "Add this habit"
@@ -357,10 +366,11 @@ struct RealAIChatView: View {
 
     // Round 40 bug fix: restore missing helpers referenced by action buttons and voice notes
     private func executeActionOnMessage(_ action: CoachAction, for messageId: UUID) {
-        executeCoachAction(action)
-        // Mark the specific message's action as completed (simple UX)
-        if let idx = displayedMessages.firstIndex(where: { $0.id == messageId }) {
-            displayedMessages[idx].suggestedActions.removeAll { $0.id == action.id }
+        guard let index = displayedMessages.firstIndex(where: { $0.id == messageId }) else { return }
+        do {
+            try displayedMessages[index].perform(action, using: executeCoachAction)
+        } catch {
+            showingMealSaveError = true
         }
     }
 

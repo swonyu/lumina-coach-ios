@@ -82,6 +82,16 @@
 
 /* Meal */
 "meal.logged_alert_title" = "Meal logged!";
+"meal.save_failed" = "Couldn’t save the meal. Try again.";
+"meal.feedback_save_failed" = "The meal was saved, but the coach note couldn’t be saved.";
+"meal.log_action" = "Log this meal";
+"meal.photo_selected" = "Photo selected (tap to change)";
+"meal.photo_loading" = "Loading photo…";
+"meal.photo_failed" = "Couldn’t load this photo.";
+"meal.photo_retry" = "Retry";
+"meal.photo_skip" = "Continue without photo";
+"meal.add_photo" = "Add meal photo (optional)";
+"meal.recent_calories" = "%d cal";
 
 "meal.log_title" = "Log Meal";
 "meal.what_did_you_eat" = "What did you eat?";
